@@ -16,7 +16,7 @@
 1. Клонируйте репозиторий:
 
 ```bash
-git clone https://github.com/ВАШ-ЛОГИН/demand-forecast-odoo.git
+git clone https://github.com/Valeriyaa17/demand-forecast-odoo.git
 cd demand-forecast-odoo
 ```
 

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_demand_forecast_list" model="ir.ui.view">
+    <field name="name">demand.forecast.list</field>
+    <field name="model">demand.forecast</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="date_run"/>
+        <field name="name"/>
+        <field name="product_id"/>
+        <field name="mape_cv"/>
+        <field name="mape_fact"/>
+        <field name="state"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="view_demand_forecast_form" model="ir.ui.view">
+    <field name="name">demand.forecast.form</field>
+    <field name="model">demand.forecast</field>
+    <field name="arch" type="xml">
+      <form>
+        <header>
+          <button name="action_run" type="object" string="Рассчитать прогноз" class="btn-primary"/>
+          <field name="state" widget="statusbar" statusbar_visible="draft,review,approved"/>
+        </header>
+        <sheet>
+          <group>
+            <group>
+              <field name="name"/>
+              <field name="product_id"/>
+              <field name="date_run"/>
+              <field name="horizon"/>
+            </group>
+            <group>
+              <field name="seasonality_mode"/>
+              <field name="changepoint_prior_scale"/>
+              <field name="seasonality_prior_scale"/>
+              <field name="mape_cv"/>
+              <field name="mape_fact"/>
+            </group>
+          </group>
+          <field name="line_ids">
+            <list>
+              <field name="date_start"/>
+              <field name="qty_forecast"/>
+              <field name="qty_lower"/>
+              <field name="qty_upper"/>
+              <field name="qty_actual"/>
+              <field name="ape"/>
+            </list>
+          </field>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="action_demand_forecast" model="ir.actions.act_window">
+    <field name="name">Прогноз спроса</field>
+    <field name="res_model">demand.forecast</field>
+    <field name="view_mode">list,form</field>
+  </record>
+
+  <menuitem id="menu_demand_forecast"
+            name="Прогноз спроса"
+            parent="sale.sale_menu_root"
+            action="action_demand_forecast"
+            sequence="90"/>
+</odoo>

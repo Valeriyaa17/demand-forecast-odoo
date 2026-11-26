@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_demand_forecast,access.demand.forecast,model_demand_forecast,base.group_user,1,1,1,1
+access_demand_forecast_line,access.demand.forecast.line,model_demand_forecast_line,base.group_user,1,1,1,1
+access_demand_promo,access.demand.promo,model_demand_promo,base.group_user,1,1,1,1

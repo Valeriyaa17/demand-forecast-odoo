@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Прогноз спроса · прототип</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <span class="mark">М</span>
+      <div>
+        <strong>МебельГрад</strong>
+        <small>Odoo · прогноз спроса</small>
+      </div>
+    </div>
+    <nav>
+      <button class="nav active" data-screen="list">Прогнозы</button>
+      <button class="nav" data-screen="compare">Сравнение методов</button>
+      <button class="nav" data-screen="plan">Месячный план</button>
+      <button class="nav" data-screen="chat">Помощник</button>
+    </nav>
+    <p class="side-note">Prophet учитывает тренд, годовую сезонность, рабочие дни и акции. Порог MAPE для проверки — 15%.</p>
+  </aside>
+  <main>
+    <header class="top">
+      <div>
+        <p class="crumb" id="crumb">Планирование</p>
+        <h1 id="title">Прогнозы спроса</h1>
+      </div>
+      <button class="ghost" id="open-chat" type="button">Спросить помощника</button>
+    </header>
+    <section id="screen"></section>
+  </main>
+</div>
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer-head">
+    <div>
+      <strong>Помощник по прогнозу</strong>
+      <small>Отвечает по результатам модели Prophet</small>
+    </div>
+    <button class="icon" id="close-chat" type="button" aria-label="Закрыть">×</button>
+  </div>
+  <div class="msgs" id="msgs"></div>
+  <div class="chips" id="chips"></div>
+  <form id="ask" class="ask">
+    <input id="question" type="text" placeholder="Например: какая позиция точнее?" autocomplete="off">
+    <button type="submit">Спросить</button>
+  </form>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
